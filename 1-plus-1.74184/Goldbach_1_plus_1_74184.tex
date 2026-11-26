@@ -1,0 +1,197 @@
+\pdfminorversion=4
+\pdfobjcompresslevel=0
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=.83in,bottom=.77in,left=.84in,right=.84in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\definecolor{ink}{HTML}{202C31}\definecolor{teal}{HTML}{195A58}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+\usepackage{fancyhdr}
+\hypersetup{pdftitle={A fixed-target bound for Goldbach 1+1.74184},
+  pdfauthor={Xingjian Su and ChatGPT},pdfsubject={A sieve estimate for factor-restricted Goldbach representations}}
+\definecolor{linecolor}{HTML}{AAC1BE}
+\setlength{\headheight}{22pt}\addtolength{\topmargin}{-9pt}\setlength{\headsep}{14pt}\setlength{\footskip}{29pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}GOLDBACH RESEARCH PROJECT}
+\fancyhead[R]{\small\sffamily\color{teal}26 November 2026}
+\fancyfoot[L]{\small\sffamily\color{teal}Factor-restricted Goldbach estimates}
+\fancyfoot[R]{\small\sffamily\color{teal}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linecolor}\leaders\hrule height .5pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{linecolor}\leaders\hrule height .5pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.2pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom\emergencystretch=2em
+\newcommand{\titleline}[1]{{\raggedright\sffamily\bfseries\fontsize{22}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\vspace{3pt}{\sffamily\bfseries\large\color{teal}#1\par}\vspace{-2pt}}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\limne}{\liminf_{\substack{N\to\infty\\2\mid N}}}
+\newcommand{\limse}{\limsup_{\substack{N\to\infty\\2\mid N}}}
+\begin{document}
+\color{ink}
+\titleline{A fixed-target bound for Goldbach \(1+1.74184\)}
+{\sffamily Xingjian Su and ChatGPT}\par Let \(D_b(N)\) count the distinct primes \(p\) for which
+\[
+ N=p+rq,\qquad p,q\in\Pp,\qquad r=1\ \text{or}\ r\in\Pp,\qquad r\le q^b.
+\]
+Taking the individual sieve estimates in Section 4 of Runbo Li's published paper and Proposition 4.1 of Slava Chan's November 2026 preprint as inputs, we obtain the following bound [1,2]. All limits in this note run through even integers.
+\[
+ \boxed{\displaystyle \limne\frac{D_{0.74184}(N)}{H_N}>0.00007.}
+\]
+Here \(H_N=C_NN/(\log N)^2\) and
+\[
+ C_N=\prod_{v>2}\left(1-\frac1{(v-1)^2}\right)
+       \prod_{\substack{v\mid N\\v>2}}\frac{v-1}{v-2},
+ \qquad\text{both products over primes.}
+\]
+In particular, each sufficiently large even \(N\) has an admissible representation. The previous project bound used \(b=0.74495\) [3]. The threshold for \(N\) is unevaluated.
+
+\sub{How the factor restriction enters}
+Let \(D_{1,2}(N)\) count prime complements of integers greater than one with at most two prime factors, counted with multiplicity. Let \(B_b(N)\) count the excluded products \(rq\) with \(q^b<r\le q\). Unique factorization gives \(D_b=D_{1,2}-B_b\). Chan's Proposition 4.1 and Section 8 give \(\limse B_b/H_N\le K\log(1/b)\) for \(1/2<b<1\), where \(K=6.7617368\).
+
+A linear program suggested counting how many prime factors of \(N-p\) lie in four size ranges. The resulting integer weight gives \(\limne D_{1,2}/H_N\ge 2.01927863\). The proof uses a direct inequality for each factorization and outward numerical bounds for its integrals.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Exponent \(b\)& Upper bound for excluded count\(^*\)& Lower bound for accepted count\(^*\)\\\midrule
+\(0.74184\)&\(2.01920129\)&\(+0.00007734\)\\
+\(0.7000\)&\(2.41174210\)&\(-0.39246347\)\\\bottomrule
+\end{tabular}\par\small \(^*\)Asymptotic coefficients in units of \(H_N\), rounded outwards.
+\end{center}
+A proof that \(\limse B_{0.7}/H_N\le 2.01927\) would suffice for \(1+1.7\). The present estimates leave a gap of approximately \(0.39246H_N\) in this subtraction. Page 4 reduces the same goal to one bound on nine weighted triple products. Page 5 examines the separate route through Dirichlet characters.
+
+\newpage
+\titleline{Counting prime factors by size}
+Use the exponents
+\[
+ a=100/1149,\quad h=50/309,\quad c=25/128,\quad
+ g=1/2-3a,\quad e=57/224,\quad T=59/200.
+\]
+For \(n=N-p\), put \(x_v=\log v/\log N\) for each prime factor \(v\). Initially restrict to squarefree \(n>1\) whose factors all exceed or equal \(N^a\). Let \(i,j,k,m\) count the factors with exponents in \([a,h),[h,c),[c,g),[g,T)\), respectively. Define
+\[
+ W_7=6+\one_{i=0}-4(i+j)-3k-2m+i(i-1)+2ij+ik .
+ \tag{1}
+\]
+Set the weight to zero outside the restriction. If \(n\) has one or two prime factors, \(W_7\le7\), as direct substitution shows. For all other \(n\), charge its positive part as excess. Thus
+\[
+ 7D_{1,2}(N)\ \ge\ \sum_{p<N}W_7(N-p)
+       -\sum_{\substack{p<N\\\Omega(N-p)\ge3}}(W_7(N-p))_+ .
+ \tag{2}
+\]
+Here and below \(p\) is prime. \(\Omega(n)\) counts prime factors with multiplicity and \(u_+=\max(0,u)\).
+
+\sub{Individual estimates used in the signed sum}
+With Li's notation from [1, Lemma 3.1 and Section 4], the moment coefficients and their bounds in units of \(H_N\) are as follows. Lower endpoints go with positive multipliers and upper endpoints with negative ones.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+Term&\(S_1\)&\(S_2\)&\(S_3\)&\(S_4\)&\(S_5\)&\(S_7\)&\(S_8\)&\(S_9\)&\(S_{10}\)\\\midrule
+Multiplier&6&1&\(-4\)&\(-2\)&\(-2\)&\(-1\)&2&2&1\\
+\bottomrule\end{tabular}
+\end{center}
+In that order the endpoints are
+\[
+\begin{gathered}
+12.902021,\ 6.533916,\ 10.436523,\ 3.311305,\ 0.272301,\\
+2.659313,\ 2.421452,\ 1.382532,\ 0.960457.
+\end{gathered}
+\]
+The remaining term is \(-2U\), where \(U\) counts a prime \(p\) once for every prime \(\ell\mid N-p\) with \(e\le x_\ell<T\) and \(N-p\) sifted at \(N^a\). On the squarefree support, \(S_8,S_9,S_{10}\) count \(\binom i2,ij,ik\). The single-prime terms partition the negative terms of (1), with the mark stopping at \(T\).
+
+In Li's sums primes dividing \(N\) are omitted from the sieve. If \(N-p\) shares a prime with \(N\), then \(p\mid N\), giving \(O(\log N)\) exceptions of bounded marked multiplicity. Repeated primes above \(N^a\) cost \(O(N^{1-a})\), by summing \(N/v^2\). These errors and the unit remainder are \(o(H_N)\). With the bound for \(U\) on page 3, the signed sum in (2) has lower coefficient \(35.74677869\). All its marked terms involve at most two primes.
+
+\newpage
+\titleline{A shorter interval for the marked prime}
+Put \(t=x_\ell\) and \(L=1/2-t\). The ordinary upper linear sieve on \([e,T]\) gives the coefficient
+\[
+ U_0=4\int_e^T\frac{dt}{tL}
+     =8\log\frac{T(1/2-e)}{e(1/2-T)}=2.6259783567\ldots .
+\]
+Indeed \(L/a<3\) throughout this interval. Refining this sieve gives
+\[
+ \limse\frac{U}{H_N}\le U_0-0.02844270.\tag{3}
+\]
+All ordinary moduli can first be taken below \(N^{1/2-\varepsilon}\) and then \(\varepsilon\downarrow0\). The marked prime exceeds the ordinary sieve primes. In the initial and singleton terms each modulus has boundedly many choices of the marked primes, since each has exponent bounded below. Bombieri--Vinogradov therefore controls the summed ordinary remainders as in [1, (22)] and [2, Appendix G.3].
+
+\sub{The counting inequality behind the saving}
+Fix \(s\ge L/a\), \(S>s\), and sieve first at \(N^{L/S}\). For a surviving cofactor let \(k'\) count its prime factors in \([N^{L/S},N^{L/s})\). Replacing the final cutoff by \(N^{L/s}\le N^a\) gives an upper bound. The elementary inequality
+\[
+ \one_{k'=0}\le1-\frac{k'}2+\frac{(k'-2)_+}{2}
+\]
+has a concrete interpretation. Once the two least band primes are specified, each additional band prime gives one choice in the last term. Apply the ordinary lower sieve to the singleton and Chan's positive-product upper bound to these triples. This is the one-step inequality of [2, (158)--(160)] with zero input defects. In the present range \(\alpha=(1-t)/L>3\). Its Buchstab argument is at least \(3s-3>2\), so the upper bound \(71/125\) for the Buchstab function is valid here. The normalized saving is at least
+\[
+\begin{aligned}
+D(s,S)={}&-\int_3^S\frac{\log(v-2)}{v-1}\,dv
+ +\frac12\int_{1/S}^{1/s}\frac{\log(S(1-u)-1)}{u(1-u)}\,du\\
+ &-\frac{71K}{1000}\int_{1/S}^{1/s}
+             \frac{\log(Su)\log(1/(su))}{u^2}\,du .
+\end{aligned}\tag{4}
+\]
+In the triple term, integration over the least and greatest primes gives the two logarithms. The middle prime has relative exponent \(u\). All singleton arguments \(S(1-u)\) lie in \([2,4]\).
+
+\sub{Directed integration}
+Split \([e,T]\) into 96 equal subintervals. For each left endpoint \(l\), put \(s=(1/2-l)/a\), \(d=s-2.6\), and round \(3.63-1.2d-d^2\) to the nearest thousandth to obtain \(S\). These are admissible fixed choices throughout each subinterval.
+
+For each integral in (4) use 256 midpoints. On an interval of length \(v\), the composite midpoint error is at most \(v^3\sup|f''|/(24\cdot256^2)\). One may use the respective derivative bounds \(2,600,4700\). For the middle integral, \(1/[u(1-u)]=1/u+1/(1-u)\) has derivative bounds \((6,20,144)\) through order two, and its logarithmic factor has bounds \((2,4,16)\). For the last integral the product of the logarithms has bounds \((1,8,64)\) and \(1/u^2\) has bounds \((16,128,1536)\). The first bound follows by differentiating \(\log(v-2)/(v-1)\) on \([3,4]\). Integrate \(\max(0,D)\) against \(4\,dt/(tL)\) with outward rounding to obtain (3).
+
+\newpage
+\titleline{Exact bounds for the excess}
+Add \([T,1]\) as the fifth factor band. For any multiplicities \(n_1,\ldots,n_5\) of total rank \(d\ge3\), assign each labelled exponent \(x_j\) its band. Let \(x_d=1-\sum_{j<d}x_j\). The leading unsifted prime-product mass in units of \(N/\log N\) is
+\[
+ J(\mathbf n)=\frac1{\prod_i n_i!}
+  \int_{x_1,\ldots,x_d\ \mathrm{in\ their\ bands}}
+         \frac{dx_1\cdots dx_{d-1}}{x_1\cdots x_d}.\tag{5}
+\]
+Prime number theorem summation in the last factor and partial summation in the others give (5). On a fixed strip \(y=n/N\in[\eta,1]\) the radial measure is \(dy\) and the exponent sum tends to one. For the unsifted mass the omitted strip is \(O_a(\eta N/\log N)\), by an upper prime bound for the last factor and bounded reciprocal-prime sums in the other slots while the last factor remains at least \(N^a\). Take \(N\to\infty\) before \(\eta\downarrow0\). Fixed band walls have zero mass. Positive outer approximations therefore meet Proposition 4.1 of [2]. The cutoff \(a\) bounds the rank by 11.
+
+Set \(J_7=\sum_{\mathbf n}(W_7(\mathbf n))_+ J(\mathbf n)\) for ranks at least three. The product estimate gives an upper coefficient \(KJ_7\) for the second sum in (2). The certificate uses a grid of \(M=262144\) cells on the unit interval. Every intersection \([l,r]\) of a grid cell and a factor band has reciprocal mass at most \((r-l)/l\). Polynomial multiplication combines these positive upper masses by their summed cell index \(j\). The last factor lies in
+\[
+ [1-(j+d-1)/M,\ 1-j/M]\ \cap\ [l_d,r_d].
+\]
+An empty intersection contributes zero. Otherwise use the reciprocal of its lower endpoint as an upper bound. Integer polynomial multiplication is exact, and fixed-point divisions round up. This gives
+\[
+ J_7\le3.19619485,\qquad
+ \limne D_{1,2}/H_N\ge2.01927863 .
+\]
+The latter uses the unrounded endpoints in (2). For example, rank three alone contributes at most \(3.07345414\) to \(J_7\). The verifier also checks every one- and two-factor pattern in (1).
+
+\sub{A sufficient estimate for \(1+1.7\)}
+Let \(E_3(N)\) be the rank-three part of the excess in (2). Number the five bands in increasing order. A string such as \(245\) denotes one factor in each of bands \(2,4,5\). Exactly nine unordered triples have both positive weight and positive limiting mass.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+Bands&555&455&355&445&255&345&155&335&245\\
+Weight&7&5&4&3&3&2&2&1&1\\\bottomrule
+\end{tabular}
+\end{center}
+The current bound is \(\limse E_3/H_N\le20.78189\). The sum of the certified upper masses for ranks 4 through 11 is at most \(0.12274075\). Consequently, a uniform bound \(\limse E_3/H_N\le18.03\) would give
+\[
+ \limne D_{0.7}/H_N\ge
+ (35.74677869-18.03-K\cdot0.12274075)/7-2.41174210>0.00066 .
+\]
+The estimate \(18.03\) remains unproved.
+
+\newpage
+\titleline{Which character sums still matter}
+The following auxiliary argument assumes Dirichlet GRH. The earlier fixed-target approach asks for cancellation in primes in arithmetic progressions to squarefree moduli \(m\le Q=N^{16/25}\) coprime to \(N\) [3,4]. The sieve assigns each modulus a real weight \(|w_m|\le1\). After passage to primitive characters, the sums contain terms of the form
+\[
+ \frac{w_m}{\varphi(m)}\,\overline{\chi(N)}\sum_{p\le N}\chi^*(p),
+\]
+where \(\chi\) is a character modulo \(m\) induced from the nonprincipal primitive character \(\chi^*\). The principal contribution is in the main term. Dirichlet GRH and the explicit formula give \(\left|\sum_{p\le N}\chi^*(p)\right|\ll\sqrt N(\log N)^2\) uniformly in this range [4,5].
+
+\textbf{Lemma.} Decompose \(\chi=\prod_{v\mid m}\chi_v\) into characters of the cyclic groups \((\mathbb Z/v\mathbb Z)^\times\). Put \(J(\chi)=\prod_{v\mid m}\operatorname{ord}(\chi_v)\), taking the order of a trivial factor as one. For each fixed \(0<\epsilon<1/2\), the total absolute contribution of the terms with \(J(\chi)\le N^{1/2-\epsilon}\) is \(O_\epsilon(N^{1-\epsilon/2})=o(H_N)\).
+
+\textbf{Proof.} For each \(v\) there are \(\varphi(k)\) possibilities of order \(k\mid v-1\). If the product of the orders is at most \(Y\), each tuple gives at most \(Y\) characters. The number of order tuples is at most \(\prod_{v\mid m}\tau(v-1)=m^{o(1)}\), uniformly. Indeed \(\tau(n)\ll_\delta n^\delta\) and \(C_\delta^{\omega(m)}=m^{o(1)}\) for every fixed \(C_\delta\). Thus at most \(Ym^{o(1)}\) characters contribute per modulus. Summing with \(\sum_{m\le Q}1/\varphi(m)\ll\log(2Q)\) gives a bound of \(\sqrt N(\log N)^3YN^{o(1)}\). Put \(Y=N^{1/2-\epsilon}\). \(\square\)
+
+For a squarefree conductor \(f\), each primitive character has at most one lift to each squarefree multiple \(m\). The sum of \(1/\varphi(m)\) over those multiples up to \(Q\) is \(\ll\log(2Q)/\varphi(f)\). Summing the GRH bound over at most \(\varphi(f)\) primitive characters per conductor gives \(O(R\sqrt N(\log N)^3)\) for conductors \(f\le R\). With \(R=\sqrt N/(\log N)^6\) this is \(o(H_N)\). The remaining terms have both high conductors and large products of local orders. Cancellation among them remains unresolved.
+
+\sub{A stronger calculation with an additional assumption}
+Using \(W_4=3+\one_{i=0}-2(i+j+k)-m+\binom i2+i(j+k)-(i-2)_+(j+k)\) in place of (1) would give \(b=0.7353\) if the full four-mark count with weight \((i-2)_+(j+k)\) had upper coefficient \(0.183611\). The verifier checks this implication. Our weight requires the full range \(t_4<g\). The integral displayed in [1, (34)] stops at \(t_4<1/2-2a-t_3\). For instance, \((t_1,t_2,t_3,t_4)=(0.10,0.12,0.15,0.21)\) lies inside the first range and outside the second. A remaining factor can have exponent \(0.42\). I have not established the bound on the additional region. The bound in (2) uses only Li's single- and double-mark estimates.
+
+\sub{Sources and reproducibility}
+{\small
+[1] R. Li, \emph{On Chen's theorem, Goldbach's conjecture and almost prime twins II}, Math. Reports 28(78) (2026), 39--61. Lemma 3.1 and Section 4, including (22) and (34). \href{https://doi.org/10.59277/mrar.2026.28.78.1.2.39}{Journal article}.\par
+[2] S. Chan, \emph{Theorem (1+1.75) on the Goldbach Conjecture}, 6 November 2026, preprint. Proposition 4.1, Section 8 and Appendix G.3. \href{https://aixiv.science/pdf/aixiv.261111.000001v1.0.pdf}{Preprint}.\par
+[3] Goldbach research project, \emph{How far the sieve reaches toward \(1+1.7\)}. \href{https://github.com/bill137sxj/goldbach-1-plus-1.74695/tree/1f8ecd8e4e5c3189a5d10dde55c19baa0ab066fa/1-plus-1.74495}{Earlier fixed-target calculation}.\par
+[4] Xingjian Su and ChatGPT, \emph{The Riemann proof and Goldbach \(1+1.7\)}, research note, 26 November 2026, pp.~4--5.\par
+[5] L. Alpöge and Claude, Dirichlet GRH formalization. \href{https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/}{Independent Lean verification}.\par}
+Run \texttt{python verify\_goldbach\_moments.py} with Python 3.10 or later to reproduce the directed bounds. \texttt{GoldbachMomentWeights.lean} checks (2), the band-count inequality and the final rational subtraction with Lean 4.36.0.
+\end{document}
