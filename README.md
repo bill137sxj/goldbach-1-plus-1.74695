@@ -1,4 +1,29 @@
-# Factor-restricted Goldbach at 1 + 1.74184
+# Factor-restricted Goldbach at 1 + 1.7395
+
+**Xingjian Su and ChatGPT** · 26 November 2026
+
+Taking the sieve estimates of Runbo Li and Slava Chan as inputs, every sufficiently large even integer $N$ has a representation
+
+$$
+N=p+rq, \qquad p,q\text{ prime}, \qquad r=1\text{ or prime}, \qquad r^{2000}\le q^{1479}.
+$$
+
+The last inequality is exactly $r\le q^{0.7395}$. In the normalization $H_N$ defined in the note, the lower coefficient for all Chen representations is at least $2.04060891$. The upper coefficient for representations excluded by the factor restriction is at most $2.04056368$. The resulting positive margin exceeds $0.00004523$. The threshold for $N$ is unevaluated. The argument uses Section 4 of Li's published paper and the moving-residue and positive-product estimates in Chan's preprint. [Li's article](https://doi.org/10.59277/mrar.2026.28.78.1.2.39) · [Chan's preprint](https://aixiv.science/pdf/aixiv.261111.000001v1.0.pdf)
+
+[Read the proof (PDF)](1-plus-1.7395/Goldbach_1_plus_1_7395.pdf) · [LaTeX source](1-plus-1.7395/Goldbach_1_plus_1_7395.tex) · [Python verifier](1-plus-1.7395/verify_goldbach_target.py) · [Lean source](1-plus-1.7395/GoldbachPairedWeight.lean)
+
+## Reproduce the 1 + 1.7395 checks
+
+Run from the repository root with Python 3.10 or later and Lean 4.36.0. Both use their standard libraries.
+
+```sh
+python3 1-plus-1.7395/verify_goldbach_target.py
+lean 1-plus-1.7395/GoldbachPairedWeight.lean
+```
+
+Python encloses the integrals with outward rounding. Lean checks the pointwise counting inequality and the rational subtraction. The analytic sieve estimates are external inputs. The stricter $1+1.7353$ remains open in this argument. Page 4 gives a sufficient upper bound for one specified family of triple products.
+
+## Earlier result at 1 + 1.74184
 
 **Xingjian Su and ChatGPT** · 26 November 2026
 
@@ -12,7 +37,7 @@ The last inequality is equivalent to $r\le q^{0.74184}$. The argument uses the i
 
 [Read the proof (PDF)](1-plus-1.74184/Goldbach_1_plus_1_74184.pdf) · [LaTeX source](1-plus-1.74184/Goldbach_1_plus_1_74184.tex) · [Python verifier](1-plus-1.74184/verify_goldbach_moments.py) · [Lean source](1-plus-1.74184/GoldbachMomentWeights.lean)
 
-## Reproduce the 1 + 1.74184 checks
+### Reproduce the 1 + 1.74184 checks
 
 Run these commands from the repository root with Python 3.10 or later and Lean 4.36.0. Both programs use their respective standard libraries.
 

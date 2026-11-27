@@ -1,0 +1,193 @@
+\pdfminorversion=4
+\pdfobjcompresslevel=0
+\documentclass[12pt,letterpaper]{article}
+\usepackage[letterpaper,top=.83in,bottom=.77in,left=.84in,right=.84in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\definecolor{ink}{HTML}{202C31}\definecolor{teal}{HTML}{195A58}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+\usepackage{fancyhdr}
+\hypersetup{pdftitle={A fixed-target bound for Goldbach 1+1.7395},
+  pdfauthor={Xingjian Su and ChatGPT},pdfsubject={A sieve estimate for factor-restricted Goldbach representations}}
+\definecolor{linecolor}{HTML}{AAC1BE}
+\setlength{\headheight}{25pt}\addtolength{\topmargin}{-12pt}\setlength{\headsep}{14pt}\setlength{\footskip}{29pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}GOLDBACH RESEARCH PROJECT}
+\fancyhead[R]{\small\sffamily\color{teal}26 November 2026}
+\fancyfoot[L]{\small\sffamily\color{teal}Factor-restricted Goldbach estimates}
+\fancyfoot[R]{\small\sffamily\color{teal}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linecolor}\leaders\hrule height .5pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{linecolor}\leaders\hrule height .5pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.2pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom\emergencystretch=2em
+\newcommand{\titleline}[1]{{\raggedright\sffamily\bfseries\fontsize{22}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\vspace{3pt}{\sffamily\bfseries\large\color{teal}#1\par}\vspace{-2pt}}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\limne}{\liminf_{\substack{N\to\infty\\2\mid N}}}
+\newcommand{\limse}{\limsup_{\substack{N\to\infty\\2\mid N}}}
+\newcommand{\app}{\mathcal A}
+\newcommand{\raw}{\mathcal R}
+\newcommand{\ord}{\operatorname}
+\begin{document}
+\color{ink}
+\titleline{A fixed-target bound for Goldbach \(1+1.7395\)}
+{\sffamily Xingjian Su and ChatGPT}\par
+Assuming the sieve estimates of Runbo Li [1] and Slava Chan [2], every sufficiently large even integer \(N\) has a representation
+\[
+ N=p+rq,\qquad p,q\text{ prime},\qquad
+ r=1\ \text{or}\ r\text{ prime},\qquad r\le q^{0.7395}.
+\]
+This improves the project's previous exponent \(0.74184\) [3]. The inputs are the individual estimates in Li's published article and the moving-residue and positive-product estimates in Chan's preprint. The proof gives no explicit threshold for \(N\). The target exponent \(0.7353\) remains open in this calculation.
+
+\sub{The count and its margin}
+Let \(D_b(N)\) count distinct primes \(p\) satisfying the display with exponent \(b\). Write \(D_{1,2}(N)\) for the unrestricted count with \(N-p>1\) and at most two prime factors, counted with multiplicity. The normalization is
+\[
+ H_N=\frac{N}{\log^2 N}
+ \prod_{v>2}\left(1-\frac1{(v-1)^2}\right)
+ \prod_{\substack{v\mid N\\v>2}}\frac{v-1}{v-2},
+ \qquad v\text{ prime}.
+\]
+Unique factorization gives \(D_b=D_{1,2}-B_b\), where \(B_b\) counts complements \(rq\) with \(q^b<r\le q\). Chan's equation (54) gives
+\(\limsup B_b/H_N\le K\log(1/b)\), \(K=6.7617368\). All limits here are over even \(N\to\infty\). The new weight gives \(\liminf D_{1,2}/H_N\ge2.04060891\).
+\begin{center}\begin{tabular}{@{}lrr@{}}\toprule
+Exponent \(b\)& Upper coefficient for \(B_b\)& Lower coefficient for \(D_b\)\\\midrule
+\(0.7395\)&\(2.04056368\)&\(\phantom{-}0.00004523\)\\
+\(0.7353\)&\(2.07907652\)&\(-0.03846761\)\\
+\bottomrule\end{tabular}\end{center}
+The positive coefficient at \(0.7395\) implies the stated existence result. At \(0.7353\), the earlier calculation left a deficit of about \(0.05980\). The new one closes about 36\% of it.
+
+\sub{One estimate sufficient for the target}
+Let \(Q(N)\) count squarefree triple products \(n=\ell u v<N\) with \(N-n\) prime, \(N^{100/1149}\le\ell<N^{50/309}\), and \(N^{59/200}\le u<v\), all three factors prime. Each product is counted once. The present bound is \(\limsup Q(N)/H_N\le3.25424\). Page 4 proves that
+\[
+ \boxed{\limsup Q(N)/H_N\le3.138\quad\Longrightarrow\quad
+         \liminf D_{0.7353}(N)/H_N>0.0002.}
+\]
+The upper bound \(3.138\) is the remaining analytic estimate in this route.
+
+\newpage
+\titleline{A weight from counts of prime factors}
+Put \(a=100/1149,\ h=50/309,\ c=25/128,\ d=101/500,\ f=43/200,\ g=1/2-3a,\ e=57/224,\ T=59/200\). For squarefree \(n=N-p>1\) with all prime factors at least \(N^a\), divide the exponents \(\log v/\log N\) of its prime factors into the following bands.
+\begin{center}\small\begin{tabular}{@{}lccccccc@{}}\toprule
+Band & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+Range & \([a,h)\)&\([h,c)\)&\([c,d)\)&\([d,f)\)&\([f,g)\)&\([g,T)\)&\([T,1]\)\\
+Count &\(i\)&\(j\)&\(x\)&\(y\)&\(z\)&\(m\)&\(v_7\)\\\bottomrule
+\end{tabular}\end{center}
+Let \(k=x+y+z\), \(s=i+j\), and \(P(n)=\binom n2\). Use the integer weight
+\[
+\begin{aligned}
+W={}&18-11s-6(k+m)-k+6P(i)+5ij+ik\\
+   &-i+4P(j)-3x+3sx+2P(x)-2y+2sy.
+\end{aligned}\tag{1}
+\]
+Set \(W=0\) off this support. For one or two prime factors \(W\le18\), by substitution in (1). For three or more factors, subtract \(W_+=\max(W,0)\). Thus, summing over primes \(p<N\),
+\[
+ 18D_{1,2}(N)\ \ge\ \sum_p W(N-p)
+   -\sum_{\Omega(N-p)\ge3} W_+(N-p).\tag{2}
+\]
+Primes dividing \(N\) affect only \(O(\log N)\) inputs \(p\). Integers with a repeated prime above \(N^a\) contribute \(O(N^{1-a})\), by summing \(N/v^2\). Each weight has bounded multiplicity since \(\Omega(n)\le11\) on the rough support. These errors and the unit are \(o(H_N)\).
+
+\sub{The signed sum}
+Use \(S_j\) in Li's notation, \(U_I\) for the number of single marks in band \(I\) summed over prime complements, and \(P_{I,J}\) for the two-mark sum with greater marked exponent in \(I\) and lesser in \(J\). All marks use the squarefree \(N^a\)-rough support. In equal bands each distinct pair is counted once. Write \(A=[a,h),\ B=[h,c),\ X=[c,d),\ Y=[d,f),\ L=[a,c)\), and \(U=U_{[e,T)}\). The sum of (1), up to \(o(H_N)\), is
+\[
+\begin{aligned}
+&18S_1-11S_3-6(S_4+S_5+U)-S_7+6S_8+5S_9+S_{10}\\
+&\quad-U_A+4P_{B,B}-3U_X+3P_{X,L}+2P_{X,X}-2U_Y+2P_{Y,L}.
+\end{aligned}\tag{3}
+\]
+For the eight \(S_j\) in order of appearance in (3), Li's equations (13), (16)--(21) and (23)--(25) give the following bounds in units of \(H_N\), with the directions required by (3).
+\[
+ (12.902021,10.436523,3.311305,0.272301,2.659313,
+   2.421452,1.382532,0.960457).
+\]
+The earlier one-step sieve [3, p.~3] gives the upper coefficient
+\(8\log\!\big(T(1/2-e)/(e(1/2-T))\big)-0.02844270\) for \(U\). The verifier also recomputes this saving. Formula (3) uses marks of order at most two.
+
+\newpage
+\titleline{The marked sieve estimates}
+For largest marked exponent \(t\), choose its slot alone in Chan's marked coefficient [2, Apps.~C and I.7]. On the intervals used here write
+\[
+ V(t)=\min\{(1+t)/2,\ 57/64-3t/2\},\quad L_1=V(t)-t,\quad
+ L_2=V(t)-t-u .
+\]
+The two expressions for \(V\) meet at \(c\). With \(\theta=7/32\), the selected-slot conditions are \(2V-1\le t\), \(3t+2V\le2-\theta\), and \((3-4\theta)t+(2+2\theta)V\le2\). The first two follow from the two branches. For the third use \(t\le0.215\), \(V\le153/256\). For the pair retain \(2t<V,\ t+2u<V,\ L_2>2a\). On the ordinary residual sieve support, each prefix satisfies the product-times-square bound at its residual level. Multiplication by the marked prime product gives the full square at level \(V\). Because the first slot is selected, each subsequent selected-complement square agrees with the full square [2, (108)--(109)]. The physical sieve cutoff \(a\) is at most the last marked exponent. For an upper singleton, \(2t<V\) and \(t+2a<V\) hold throughout its bands. Thus the marked kernels displayed in [2, (191)--(192)] apply to these boxes with the leading slot selected, cofactor cutoff \(N^a\), and zero double-sieve defects. The residual length ratio is at least two since \(2V\le1+t\). Use a fixed inward level margin on a finite partition, pass to the large-\(N\) limit, then let the margin decrease to zero. Lower cells failing an admission test contribute zero.
+
+Let \(A_+(s)=sF(s)/(2e^\gamma)\), \(A_-(s)=sf(s)/(2e^\gamma)\) for the linear sieve. The normalized upper and lower kernels, integrated with measures \(dt/t\) and \(dt\,du/(tu)\), respectively, are
+\[
+    4A_+(L_1/a)/L_1,\qquad 4A_-(L_2/a)/L_2 .
+\]
+For all contributing pairs \(2<L_2/a\le4\), so \(A_-(s)=\log(s-1)\). In the single integrals \(3<s<5.5\), where
+\[
+ A_+(s)\le1+\int_3^s \frac{\log(w-2)}{w-1}\,dw
+                +\frac{(s-5)_+^4}{576}.
+\]
+Indeed \(A_+(v)-1\le(v-3)^2/4\) on \([3,3.5]\), by \(\log(w-2)\le w-3\). Two successive integrations of the delay equations, using divisors at least 3 and 4, give the last term.
+\begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule
+Single upper bound& \(U_A\)&\(U_X\)&\(U_Y\)\\
+Coefficient &8.01458733&0.43704155&0.81482368\\\bottomrule\end{tabular}\par
+\vspace{5pt}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Pair lower bound& \(P_{B,B}\)&\(P_{X,L}\)&\(P_{X,X}\)&\(P_{Y,L}\)\\
+Coefficient &0.15949811&0.27390643&0.00082105&0.41233744\\\bottomrule\end{tabular}\end{center}
+The verifier uses 4,096 cells per band and a mesh of \(1/16384\) for the sieve functions. Each whole rectangle uses the lower logarithm at the smallest residual level and the largest denominator. A diagonal triangle has half the logarithmic area of its square. Upper single integrals use the largest numerator and smallest denominator. All logarithms and divisions have directed rational endpoints. Using unrounded entries in (3) gives \(\liminf\sum_p W(N-p)/H_N\ge91.42096050\).
+
+\newpage
+\titleline{Isolating the remaining triple products}
+For a band pattern with counts \(n_1,\ldots,n_7\), rank \(j=\sum n_i\ge3\), and labelled exponents \(t_i\) in their bands, its prime-product mass in units of \(N/\log N\) is
+\[
+ J(\mathbf n)=\frac{1}{\prod_i n_i!}
+ \int\frac{dt_1\cdots dt_{j-1}}{t_1\cdots t_j},\quad
+ t_j=1-\sum_{i<j}t_i .
+\]
+The integral enforces all the band limits. This follows by prime number theorem summation and partial summation as in [3, p.~4]. On a fixed strip \(n/N\ge\eta\) the exponent sum tends to one. The lower strip has mass \(O_a(\eta N/\log N)\) by an upper prime bound in the last slot and bounded reciprocal-prime sums in the other slots. Let \(N\to\infty\) first. The band walls have zero mass and admit positive outer approximation as required by [2, Prop.~4.1].
+
+Multiply each mass by \(W_+\) and sum over all feasible patterns. The verifier encloses each reciprocal cell mass by \((r-l)/l\), convolves the resulting nonnegative coefficients by exact integer polynomial products, and uses the reciprocal of the smallest possible last exponent. Using \(2^{18}\) cells gives
+\[
+ J_{\rm total}\le 8.08815866,\qquad J_{\rm rank\ 3}\le 7.74809794,
+ \qquad J_{\rm rank\ge4}\le 0.34006073.
+\]
+Proposition 4.1 bounds the prime-complement coefficient by \(KJ_{\rm total}\). Substituting in (2) and subtracting the excluded-count upper bound \(2.04056368\) gives
+\[
+ \liminf D_{0.7395}(N)/H_N\ \ge\
+ \frac{50\,887\,777\,457}{1\,125\,000\,000\,000\,000}>0.00004523 .
+\]
+
+\sub{A single triple family}
+The products counted by \(Q(N)\) have band pattern \(177\) and weight 6. Their unweighted mass is
+\[
+ J_{177}=\int_a^h \frac{\log((1-t-T)/T)}{t(1-t)}\,dt,
+ \qquad 0.48125668\le J_{177}\le0.48127273 .
+\]
+For fixed \(t\) integrate the other factor from \(T\) to \(1-t-T\) and divide by two for the unordered pair. The bounds use 8,192 intervals with monotone endpoint bounds for each factor. If \(\limsup Q/H_N\le3.138\), charge this subset at \(6\cdot3.138\), and all other patterns at their previous rate. The resulting lower coefficient at \(0.7353\) exceeds
+\[
+ \frac{91.42096050-K(8.08815866-6\cdot0.48125)-6\cdot3.138}{18}
+       -2.07907652 > 0.0002 .
+\]
+The baseline gives \(KJ_{177}\le3.25424\). Sieving its cofactor after fixing the small prime gives the weaker coefficient \(8\log(h(1-a)/(a(1-h)))\approx5.645\). A uniform saving for this particular family would close the gap.
+
+\newpage
+\titleline{The four-prime range in the earlier approach}
+The preceding argument avoids four marked primes in its signed sum. The earlier \(0.7353\) calculation used a separate upper estimate for three small marks and a fourth middle mark. In logarithmic coordinates it needs \(a<x_1<x_2<x_3<h\) and \(h<y<g\). Li's equation (34) covers only \(y<C_0-x_3\), with \(C_0=1/2-2a\). Since \(C_0-h>h\), the omitted interval for the last prime is \((C_0-x_3,g)\).
+
+For this ordered count the remaining cofactor is sifted at the second-smallest prime, of exponent \(x_2\). The prime number theorem and the Buchstab rough-number density used in [1, (34)] and [2, App.~I.7] give the omitted unsifted mass
+\[
+ J_{\rm miss}=\int_{a<x_1<x_2<x_3<h}\int_{C_0-x_3}^{g}
+ \omega\!\left(\frac{1-x_1-x_2-x_3-y}{x_2}\right)
+ \frac{dy\,dx_3\,dx_2\,dx_1}{y x_1 x_2^2 x_3}.
+\]
+The argument exceeds one everywhere since \(1-3h-g>h\). For \(u\ge1\), \(\omega(u)\ge1/2\), first from \(\omega(u)=1/u\) on \([1,2]\), then by induction from \((u\omega(u))'=\omega(u-1)\). Integration in \(y,x_1,x_2\) consequently gives \(J_{\rm miss}\ge I/2\) with
+\[
+ I=\int_a^h \log\!\frac{g}{C_0-x}
+ \left(\frac1a-\frac{1+\log(x/a)}x\right)\frac{dx}{x}.
+\]
+Both factors in the integrand against \(dx/x\) are increasing. Using 2,048 cells and rounding outwards gives \(0.08283571\le I\le0.08298212\). Thus the generic majorant \(KJ_{\rm miss}\) alone costs at least \(0.28005\). The earlier conditional certificate had room for about \(0.00021\) of additional cost before division by four. This comparison quantifies a limitation of that majorant. The calculation supplies an upper-bound method cost, and leaves the actual fixed-target four-prime count undetermined.
+
+\sub{Sources and independent checks}
+{\small
+[1] R. Li, \emph{On Chen's theorem, Goldbach's conjecture and almost prime twins II}, Mathematical Reports 28(78) (2026), 39--61. Lemma 3.1 and Section 4. \href{https://doi.org/10.59277/mrar.2026.28.78.1.2.39}{Journal article}.\par
+[2] S. Chan, \emph{Theorem (1+1.75) on the Goldbach Conjecture}, November 2026, preprint. Proposition 4.1, equation (54), Appendices C and I. \href{https://aixiv.science/pdf/aixiv.261111.000001v1.0.pdf}{Preprint}.\par
+[3] X. Su and ChatGPT, \emph{A fixed-target bound for Goldbach \(1+1.74184\)}, 26 November 2026. \href{https://github.com/bill137sxj/goldbach-1-plus-1.74695/tree/25212a33742d6d17636e841500979f517c99c42a/1-plus-1.74184}{Note and verifier}.\par}
+Run \texttt{python verify\_goldbach\_target.py} for the numerical enclosures. Lean 4.36.0 checks (2), both final rational implications and the weight on family \(177\) in \texttt{GoldbachPairedWeight.lean}. The analytic sieve theorems enter as external results.
+\end{document}
