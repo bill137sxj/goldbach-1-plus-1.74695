@@ -1,4 +1,37 @@
-# Factor-restricted Goldbach at 1 + 1.7395
+# Factor-restricted Goldbach at 1 + 1.738173
+
+**Xingjian Su and ChatGPT** · 26 November 2026
+
+Using the sieve estimates in Runbo Li’s article and Slava Chan’s preprint, together with Chan’s depth-248 numerical table, we obtain the following representation for every sufficiently large even integer $N$. [Li’s article](https://doi.org/10.59277/mrar.2026.28.78.1.2.39) · [Chan’s preprint](https://aixiv.science/pdf/aixiv.261111.000001v1.0.pdf) · [Pinned table](https://github.com/UyNewNas/chen-imbalanced-semiprimes/blob/3ffa2d159c9974e2ca6d5f930c0f2c16baa0135e/verification/data/expanded-w2-midpoint-table248-v1.json)
+
+$$
+N=p+rq, \qquad p,q\text{ prime}, \qquad r=1\text{ or prime}, \qquad r^{1000000}\le q^{738173}.
+$$
+
+The last inequality is equivalent to $r\le q^{0.738173}$. Let $D_b(N)$ count admissible prime summands and let $H_N$ be the normalization on page 1 of the paper. The published endpoints give
+
+$$
+\liminf_{\substack{N\to\infty\\2\mid N}}\frac{D_{0.738173}(N)}{H_N}
+\ \ge\ \frac{7145641267}{2250000000000000}\ >\ 0.00000317.
+$$
+
+The threshold for $N$ is unevaluated. The stronger exponent $0.73$ remains open in this argument. Page 4 gives a sufficient estimate on primes in arithmetic progressions for that exponent.
+
+[Read the paper (PDF)](1-plus-1.738173/Goldbach_1_plus_1_738173.pdf) · [LaTeX source](1-plus-1.738173/Goldbach_1_plus_1_738173.tex) · [Python verifier](1-plus-1.738173/verify_goldbach_173.py) · [Lean source](1-plus-1.738173/Goldbach173.lean)
+
+## Reproduce the 1 + 1.738173 checks
+
+Run the following commands from the repository root using Python 3.10 or later and Lean 4.36.0. Both programs use their standard libraries.
+
+```sh
+python3 1-plus-1.7395/verify_goldbach_target.py
+python3 1-plus-1.738173/verify_goldbach_173.py
+lean 1-plus-1.738173/Goldbach173.lean
+```
+
+The first command reproduces the inherited signed bound and the mass for ranks four and higher. The second encloses the new integrals and prints the exact margin. To check all 400 embedded table entries against their source, download the pinned JSON above and pass its local path to the second command with `--table`. Lean checks the rational implications and the inequalities used to select marked prime factors. The analytic sieve estimates enter as external inputs.
+
+## Earlier result at 1 + 1.7395
 
 **Xingjian Su and ChatGPT** · 26 November 2026
 
@@ -12,7 +45,7 @@ The last inequality is exactly $r\le q^{0.7395}$. In the normalization $H_N$ def
 
 [Read the proof (PDF)](1-plus-1.7395/Goldbach_1_plus_1_7395.pdf) · [LaTeX source](1-plus-1.7395/Goldbach_1_plus_1_7395.tex) · [Python verifier](1-plus-1.7395/verify_goldbach_target.py) · [Lean source](1-plus-1.7395/GoldbachPairedWeight.lean)
 
-## Reproduce the 1 + 1.7395 checks
+### Reproduce the 1 + 1.7395 checks
 
 Run from the repository root with Python 3.10 or later and Lean 4.36.0. Both use their standard libraries.
 
