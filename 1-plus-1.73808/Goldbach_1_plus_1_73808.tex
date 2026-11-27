@@ -1,0 +1,176 @@
+\pdfminorversion=4
+\pdfobjcompresslevel=0
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=.85in,bottom=.77in,left=.87in,right=.87in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{223138}\definecolor{green}{HTML}{155954}\definecolor{rulecol}{HTML}{B2C8C4}
+\usepackage[colorlinks=true,urlcolor=green,linkcolor=green]{hyperref}
+\hypersetup{pdftitle={A sieve deduction at Goldbach 1+1.73808},pdfauthor={Xingjian Su and ChatGPT}}
+\setlength{\headheight}{20pt}\setlength{\headsep}{13pt}\setlength{\footskip}{25pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\sffamily\footnotesize\bfseries\color{green}GOLDBACH RESEARCH PROJECT}
+\fancyhead[R]{\sffamily\footnotesize\color{green}26 November 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{green}Xingjian Su and ChatGPT}\fancyfoot[R]{\sffamily\footnotesize\color{green}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecol}\leaders\hrule height .5pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulecol}\leaders\hrule height .5pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\raggedbottom\emergencystretch=2em
+\newcommand{\head}[1]{{\raggedright\sffamily\bfseries\fontsize{21}{24}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\vspace{3pt}{\sffamily\large\bfseries\color{green}#1\par}\vspace{-2pt}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\bbP}{\mathbb{P}}
+\newcommand{\limne}{\liminf_{\substack{N\to\infty\\2\mid N}}}
+\newcommand{\limse}{\limsup_{\substack{N\to\infty\\2\mid N}}}
+\begin{document}\color{ink}
+\head{A sieve deduction at Goldbach \(1+1.73808\)}
+{\sffamily Xingjian Su and ChatGPT}\par
+\sub{Theorem}
+Assume the individual sieve estimates in Runbo Li's journal article [1] and the analytic distribution, finite marked-sieve and positive-product estimates in Slava Chan's preprint [2], as specified below. Then every sufficiently large even integer \(N\) has a representation
+\[
+ \boxed{\quad N=p+rq,\qquad p,q\in\bbP,\quad r\in\{1\}\cup\bbP,\quad r^{6250}\le q^{4613}.\quad}
+\]
+Here \(4613/6250=0.73808\). The threshold for \(N\) is ineffective in these inputs.
+Let \(D_b(N)\) count distinct primes \(p<N\) giving a representation with \(r\le q^b\).
+With products over primes \(v\), put
+\[
+ H_N=C_N\frac{N}{\log^2 N},\qquad C_N=\prod_{v>2}\left(1-\frac1{(v-1)^2}\right)
+     \prod_{\substack{v\mid N\\v>2}}\frac{v-1}{v-2},\qquad K=6.7617368.
+\]
+For \(b=4613/6250\) we obtain
+\[
+ \limne \frac{D_b(N)}{H_N}\ \ge\
+ \frac{10\,554\,391\,267}{2\,250\,000\,000\,000\,000}\ >\ 0.00000469 .
+\]
+
+\sub{From the two counts to a representation}
+Write \(D_{1,2}(N)\) for the count with prime or semiprime remainder, and \(B_b(N)\) for its semiprimes whose ordered factors satisfy \(q^b<r\le q\). Unique factorization gives \(D_b=D_{1,2}-B_b\). Chan's (54) gives \(\limsup B_b/H_N\le K\log(1/b)\). Below we obtain the bounds
+\[
+ \liminf D_{1,2}/H_N\ge (91.65193309-K\cdot8.08782823)/18,
+ \qquad K\log(6250/4613)<2.05356016.
+\]
+All limits run through even targets. Subtracting gives the displayed rational number. As \(H_N\to\infty\), the count is positive for each sufficiently large even target.
+
+\sub{Scope of the verification}
+Pages 2--5 identify the signed coefficient, show how Chan's factorization applies to its actual marked residual weights, and derive a margin using only the printed endpoints. The companion Lean file checks the whole-slot grouping argument, the exponent inequalities, the rational margin and the representation implication from eventual count bounds. The analytic prime-distribution inputs are taken from [1,2].
+
+\newpage
+\head{The signed weight and the cost of excess}
+Set \(a=100/1149,\ h=50/309,\ c=25/128,\ d=.202,\ f=.215,\ g=1/2-3a,\ e=57/224,\ T=.295\). On squarefree \(n=N-p>1\) with least prime factor at least \(N^a\), divide its prime factors by their exponents \(\log_N v\) into seven consecutive bands with endpoints
+\[
+             a,\quad h,\quad c,\quad d,\quad f,\quad g,\quad T,\quad 1 .
+\]
+Each interval includes its left endpoint. Denote the seven multiplicities by \(i,j,x,y,z,m,v\), and put \(s=i+j\), \(k=x+y+z\). Set \(W=0\) off this support. On it use the integer weight
+\[
+\begin{split}
+ W={}&18-11s-6(k+m)-k+3i(i-1)+5ij+ik-i\\
+    &+2j(j-1)-3x+3sx+x(x-1)-2y+2sy .
+\end{split}
+\]
+For at most two factors, substitution gives \(W\le18\) in every band signature [3]. For \(\Omega(n)\ge3\) subtract \(W_+(n)=\max(W(n),0)\). Therefore
+\[
+ 18D_{1,2}(N)\ \ge\ \sum_{p<N}W(N-p)
+       -\sum_{\substack{p<N\\\Omega(N-p)\ge3}}W_+(N-p)\qquad(p\text{ prime}).
+\]
+The unit contributes zero. In passing from each sifted marked count to this squarefree support, \(\sum_{v\ge N^a}N/v^2=O_a(N^{1-a})\) bounds repeated large primes. Marks dividing \(N\) require \(p\mid N\), at a cost \(O_a(\log N)\). Every marked multiplicity is bounded in terms of \(a\).
+
+\sub{Positive product families}
+For a rank \(j\ge3\) and band vector \(\mathbf n\), give each prime a labelled slot. Its unsifted mass in units of \(N/\log N\) is
+\[
+ J(\mathbf n)=\frac1{\prod_i n_i!}\int\frac{dt_1\cdots dt_{j-1}}{t_1\cdots t_j},
+ \qquad t_j=1-\sum_{i<j}t_i.
+\]
+All exponents must lie in their assigned bands. To see this, restrict first to \(\eta N\le n<N\). Prime summation in the last slot and partial summation in the others give the stated integrand with radial measure \(d(n/N)\). Below \(\eta N\), the last prime has at most \(O_a(\eta N/(\log N\prod_{i<j}p_i))\) choices whenever its interval is nonempty. The other reciprocal-prime sums are bounded. Let \(N\to\infty\) and then \(\eta\downarrow0\).
+There are at most eleven factors. Band walls have zero limiting mass, so smooth positive outer approximations of the band and product cutoffs satisfy [2, Prop.~4.1]. Allowing equal slots only enlarges the positive count and has negligible cost. Applying the proposition to the finite positive combination with coefficients \(W_+\) bounds the second sum above by \((KM+o(1))H_N\) in the limsup sense.
+
+The archived integer-convolution upper sum [3] gives \(M_{\ge4}\le .34006073\). For triples, integrating the middle exponent first and bounding the one-dimensional midpoint remainder gives \(M_3\le7.74776750\) [4]. Both computations use the weight written above. Thus \(M\le8.08782823\).
+
+\newpage
+\head{Distribution for the actual marked coefficient}
+A mark is a fixed slot for a prime divisor of \(N-p\) in a prescribed exponent band. Freeze a nonnegative marked box and a level \(Q=N^\lambda\). A prefix of product \(B\) has residual sieve level \(Q/B\). At a specified slot \(j\), write \(t_j=\log_N p_j\) in decreasing order and \(S_j=\sum_{i\le j}t_i\). For a selected index set \(I\) put \(b_*=\sum_{i\in I}t_i\). At an auxiliary level \(\ell>\lambda\), Chan requires
+\[
+ S_{j-1}+2t_j\le\ell,\qquad
+ b_*+\sum_{i<j,\ i\notin I}t_i+2t_j\le\ell\quad(j\notin I).
+ \tag{1}
+\]
+We verify the moving-residue factorization for these exact weights. In the medium part of [2, App.~D] let \(y\) be the logarithmic length of that variable. Work first on the scale \(N\). Inward margins permit passage to the local complete-product scale in that appendix. Set \(A=y-\delta\), where \(\delta>0\) is small and \(A>0\). Take
+\[
+ 2\ell-1<b_*,\quad 3b_*+2\ell<57/32,\quad
+ (17/8)b_*+(39/16)\ell<2.                                      \tag{2}
+\]
+If \(A+b_*\le\ell\), put the selected slots in group two. Pack the remaining slots into capacities \(A\) and \(\ell-A-b_*\). At each insertion their unused sum is at least twice the new exponent by (1), so one capacity accepts the whole prime. If \(A+b_*>\ell\), use the full squares in (1) to pack all primes into \(A,\ell-A\), leaving group three empty.
+
+In the first case write \(b'=b_*\), in the second \(b'=\ell-A\). In either case the actual group sums satisfy \(g_1\le A,\ g_2\le b',\ g_3\le\ell-A-b'\), with \(0\le b'\le b_*\). Put \(\vartheta=7/32\). The three left-hand exponents in [2, Prop.~3.2, (15)] are bounded by
+\[
+\begin{aligned}
+ 2y+g_2+2g_3&\le2\ell-b'+2\delta,\\
+ \vartheta+y+g_1+5g_2+2g_3&\le\vartheta+2\ell+3b'+\delta,\\
+ (1+2\vartheta)y+g_1+(5-2\vartheta)g_2+(2+2\vartheta)g_3
+     &\le(2+2\vartheta)\ell+(3-4\vartheta)b'+(1+2\vartheta)\delta .
+\end{aligned}
+\]
+Their bounds are strictly below \(1,2,2\) by (2), for small enough \(\delta\). In the empty-third-group case the first upper bound is \(\ell+y+\delta<1\) since \(\ell<153/256\) and \(y\le1/3+o_\delta(1)\) in that argument. The remaining condition is \(g_1\le y-\delta\). The fixed gaps absorb the smaller margins required in (15), the small-prime presieve and the local rescaling in [2, Apps.~C--D]. Choose parameters in the order given there.
+
+For the five-slot example \((.181,.179,.052,.050,.049)\), the complete exponent is \(.511\). Throughout \(.250\le y\le.260\), one grouping has sums \((.179+.052,\ .181,\ .050+.049)\). It passes all four tests. For a general medium length the two-capacity argument supplies the grouping. This explains why a split into prescribed capacities \((.13,.13,153/256-.26)\) is unnecessary for Chan's estimate.
+
+\newpage
+\head{From the grouping to the marked prime counts}
+For one selected slot of exponent \(x\), take the endpoint
+\[
+ V(x)=\min\{(1+x)/2,\ 57/64-3x/2\},\qquad L=V(x)-\log_N B .
+\]
+The first two inequalities of (2) hold strictly at an inward auxiliary level \(\ell<V(x)\). For all enhanced roots except the single interval \([1/4,e)\), use \(x<.24\), \(V\le153/256\) in the third test. On that interval use \(x\le57/224\), \(V\le33/64\). Both rational tests are strict. Take \(\lambda<\ell\) with a reserve at each fixed precision on interior boxes.
+
+Each two-mark count starts at its specified pair. The choice of slot can be fixed on that pair before refining any residual descendants. For \(t\ge u\), selecting \(t\) requires \(2t<V(t),\ t+2u<V(t)\). Selecting \(u\) requires \(2t+u<V(u)\), which implies both full squares. Only lower cells with \(L>2a\) are used. The upper single marks satisfy \(2t<V(t)\) and \(2a<V(t)-t\) in their open bands. Since \(2V(x)\le1+x\le1+\log_N B\), each enhanced residual has length ratio \((1-\log_N B)/L\ge2\).
+
+For each fixed compact interior box choose a stable prime ceiling strictly between the root cutoff \(a\) and the smallest mark. The chosen subset uses only the specified slots and needs no bound on an unspecified third slot. Ordinary residual atoms obey the residual square tests, by the first-square bound and the alternating cube tests. Multiplying by \(B\) gives all descendant full squares. Their selected-complement squares coincide with the full squares after the last selected mark. The finite marked transitions in [2, App.~G.3] append primes no larger than the parent cutoff, retain the selected slots, and enforce the new singleton or pair squares. A seed comparison at a Buchstab child uses \(Lv/(S(v+1))\le L/(v+1)\) for \(v\le S=11/5\), so its ceiling is preserved. This gives the stable-ceiling and length conditions for the cited finite defect estimates.
+
+On a finite atom of the residual sieve, first freeze the labelled ranges and the split, before summing any prime errors. Equation (111) in [2] regroups the product of the marked and residual prime-slot indicators into three separate one-bounded convolutions, with the residual factorials and sign in a fixed scalar. The small-prime beta factor attaches by its disjoint prime support. Removing global squarefreeness in this tensor estimate costs \(O((N+N^{.599})N^{-\eta+o(1)})\) for a fixed presieve exponent \(\eta>0\), by [2, (112)]. The physical coefficient keeps squarefreeness. Enhanced rough atoms of rank at most two have exponent at most \((153/256+57/224)/2=1527/3584<1/2\) by their full squares and largest slot, before a sufficiently small presieve attachment. The classical tail is taken below \(1/2\) before passage to the endpoint.
+
+Consequently [2, Prop.~D.3 and Lemma~6.1] control the discrepancy for this grouped residual coefficient and the singleton prime sequence, with the residue equal to the target \(N\). Its sign and normalization are preserved by the exact tensor equality. Here the finite atom construction, smoothing of the sharp prime endpoint and the long-variable cases are the ones in those cited results. They apply to each fixed finite family. A signed outer combination is formed only after taking the directed bound for each nonnegative marked count.
+
+\newpage
+\head{Numerical bounds for the signed sum}
+Write \(A=[a,h), B_0=[h,c), X=[c,d),Y=[d,f), L_0=[a,c)\). Let \(U_I\) be the single-mark count, \(P_{I,J}\) the ordered two-mark count, with an unordered pair counted once in equal bands. All use cutoff \(N^a\). Define \(U=U_{[e,T)}\). Expanding \(W\) gives the following terms, up to \(o(H_N)\). A positive multiplier uses a lower bound, a negative one an upper bound. Endpoints are normalized by \(H_N\).
+\begin{center}\small
+\begin{tabular}{@{}lrr@{\qquad}lrr@{}}\toprule
+Term & Multiplier & Endpoint & Term & Multiplier & Endpoint\\\midrule
+\(S_1\)&18&12.902021&\(S_{10}\)&1&.97581960\\
+\(S_3\)&$-11$&10.436523&\(U_A\)&$-1$&8.01424075\\
+\(S_4\)&$-6$&3.311305&\(P_{B_0,B_0}\)&4&.16403000\\
+\(S_5\)&$-6$&.26972827&\(U_X\)&$-3$&.43689403\\
+\(U\)&$-6$&2.57499995&\(P_{X,L_0}\)&3&.27966379\\
+\(S_7\)&$-1$&2.659313&\(P_{X,X}\)&2&.00116262\\
+\(S_8\)&6&2.421452&\(U_Y\)&$-2$&.81423569\\
+\(S_9\)&5&1.382532&\(P_{Y,L_0}\)&2&.42579321\\\bottomrule
+\end{tabular}
+\end{center}
+For \(S_1,S_3,S_4,S_7,S_8,S_9\), use [1, (13), (16), (19), (21), (23), (24)]. For the other inherited entries, [3,4] give the directed integrals. They apply the upper kernel \(4(A_+(s)-H_{248}(s))/L\) or lower kernel \(4(A_-(s)+h_{248}(s))/L\), where \(s=L/a\) and \(A_{\pm}\) are Chan's normalized linear-sieve functions. Uncertified defect regions use zero. The classical single tail \(U\) also uses the one-step upper inequality [2, (158)--(160)] at the below-half level [4, p.~3]. These computations were rerun against the pinned table [5].
+
+\sub{The replacement for Li's \(S_{10}\)}
+Here \(c\le t< g,\ a\le u<h\) are in disjoint bands. Test each selection on the entire cell. With \(2<L/a<4\), its lower kernel against \(dt\,du/(tu)\) is
+\[
+          \frac4L\big[\log(L/a-1)+h_{248}(L/a)\big].
+\]
+Partition each axis into 6,144 equal parts. The ordinary part \(\log(s-1)/s\) is increasing on \([2,4]\) by differentiation and \(\log3<4/3\). At \(L\in[L_-,L_+]\), use \(\log(L_-/a-1)/L_-\) for the ordinary part and the smallest cell defect divided by \(L_+\). Logarithmic areas and all logarithms are bounded outward by rational arithmetic. At fixed precision the level can be frozen just inside its endpoint. Refining boxes inside each cell recovers the integrated endpoint with the same choice of mark. For fixed cutoffs one can bracket the variable \(s\) between its box extrema in the appropriate direction. The affine admission and table boundaries have zero area. Lower cells may be discarded. For an upper single-mark endpoint, a shrinking omitted strip has \(o(1)\) normalized cost by positive-product majorization and the band-mass formula on page 2. The mark bands lie strictly below exponent one. Take \(N\to\infty\) before shrinking the strips.
+
+The directed lower sums are \(.97551426\) for the larger mark, \(.66903247\) for the smaller, and \(.97581960\) when one takes the better estimate for each cell. The smaller mark improves 653,298 cells. Each cell bounds the same positive count under either choice. Thus \(\liminf\sum_{p<N}W(N-p)/H_N\ge91.65193309\) by the displayed table. This completes the deduction on page 1.
+
+\newpage
+\head{Sources and reproducibility}
+[1] R. Li, \emph{On Chen's theorem, Goldbach's conjecture and almost prime twins II}, Mathematical Reports 28(78) (2026), 39--61. Lemma 3.1 specifies the multiplicities and the eight ranges in the present weight. Section 4 supplies the six numerical endpoints quoted directly on page 5. \href{https://imar.ro/journals/Mathematical_Reports/Pdfs/2026/1_2/3.pdf}{Journal PDF}.
+
+[2] S. Chan, \emph{Theorem (1+1.75) on the Goldbach Conjecture}, preprint, November 2026. We use Proposition 3.2 and Appendices C--E for the distribution estimate, Proposition 4.1 and (54) for positive products, and Lemma 6.1, Section 6.2, Appendices G and I for the marked sieve. This deduction depends on the validity of those preprint results. \href{https://aixiv.science/pdf/aixiv.261111.000001v1.0.pdf}{Manuscript}.
+
+[3] X. Su and ChatGPT, \emph{A fixed-target bound for Goldbach \(1+1.7395\)}, pp.~2--4. Contains the weight expansion, ordinary marked integrals and exact higher-rank mass certificate. \href{https://github.com/bill137sxj/goldbach-1-plus-1.74695/tree/110dacf798b7d4b7701cef5693d2054960522769/1-plus-1.7395}{Manuscript and source}.
+
+[4] X. Su and ChatGPT, \emph{A fixed-target bound for Goldbach \(1+1.738173\)}, pp.~2--3. Contains the marked improvements, tail integral and the rank-three bound. The arithmetic on page 5 uses individually rounded entries from [3,4]. This explains the slightly smaller margin than the earlier draft's combined calculation. \href{https://github.com/bill137sxj/goldbach-1-plus-1.74695/tree/26c5f7d2f5ed118dc2a3d981164c9818c21f3388/1-plus-1.738173}{Manuscript and source}.
+
+[5] S. Chan, \emph{Numerical supplement and verification data}, commit \texttt{3ffa2d1}. The depth-248 table records 200 closed cells for each of \(h\) and \(H\). The upstream compact replay reconstructs a finite bank from its seed and checks at generation 248 that all 400 reconstructed cell bounds dominate the archived values. The replay also checks the published product constant \(K\). Its primitive analytic estimates and historical quadratures are upstream inputs. \href{https://github.com/UyNewNas/chen-imbalanced-semiprimes/tree/3ffa2d159c9974e2ca6d5f930c0f2c16baa0135e/verification}{Pinned supplement}.
+
+\sub{Reproduce the result}
+The repository README supplies the commands for the two inherited computations, the new Python certificate and the Lean checks. The new certificate checks the complete signed table, the depth-248 lower array against its source, the lower sum for \(S_{10}\), and the logarithmic exclusion. Its series for \(\log x\) uses \(z=(x-1)/(x+1)\), 24 terms of \(2\operatorname{arctanh} z\), and a geometric upper bound for the tail. Run with assertions enabled.
+
+Lean 4.36.0 checks the grouping induction for arbitrary finite lists on a common integer exponent scale and its medium-size inequalities. It also checks the fixed rational margin. Applied to the repository's actual predicates for primes, Chen remainders and excluded remainders, its last theorem yields the required integer factorization from eventual bounds for their counts. These bounds follow in the text by taking scale \(\lfloor H_N\rfloor\), lower coefficient \(2.0535640\) for \(D_{1,2}\) and upper coefficient \(2.0535610\) for \(B_b\). The strict slack absorbs rounding since \(H_N\to\infty\). The formalization uses Lean's standard library and takes the eventual analytic estimates as explicit hypotheses.
+\end{document}

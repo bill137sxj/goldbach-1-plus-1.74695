@@ -1,4 +1,50 @@
-# Factor-restricted Goldbach at 1 + 1.738173
+# Factor-restricted Goldbach at 1 + 1.73808
+
+**Xingjian Su and ChatGPT** · 26 November 2026
+
+This research note deduces that every sufficiently large even integer $N$ has the following representation, assuming the stated sieve estimates in Runbo Li’s article and Slava Chan’s preprint. The threshold for $N$ is ineffective. [Li’s journal article](https://imar.ro/journals/Mathematical_Reports/Pdfs/2026/1_2/3.pdf) · [Chan’s preprint](https://aixiv.science/pdf/aixiv.261111.000001v1.0.pdf)
+
+$$
+N=p+rq,\qquad p,q\text{ prime},\quad r=1\text{ or prime},\qquad r^{6250}\le q^{4613}.
+$$
+
+Here $4613/6250=0.73808$. For $D_b(N)$, the count of distinct qualifying prime summands, and the normalization $H_N$ on page 1, the printed bounds give
+
+$$
+\liminf_{\substack{N\to\infty\\2\mid N}}\frac{D_{0.73808}(N)}{H_N}
+\ \ge\ \frac{10\,554\,391\,267}{2\,250\,000\,000\,000\,000}\ >\ 0.00000469.
+$$
+
+Pages 3–4 check the three-factor grouping needed to apply Chan’s distribution estimate to the signed sieve coefficients. Page 5 derives a lower bound of 0.97581960 for Li’s two-mark term and shows every signed contribution to the final margin. Using the printed bounds individually rounds the signed coefficient down to 91.65193309.
+
+[Read the paper (PDF)](1-plus-1.73808/Goldbach_1_plus_1_73808.pdf) · [LaTeX source](1-plus-1.73808/Goldbach_1_plus_1_73808.tex) · [Python certificate](1-plus-1.73808/verify_goldbach_173808.py) · [Lean source](1-plus-1.73808/Goldbach173808.lean)
+
+## Reproduce the verification
+
+Run these commands from the repository root with Python 3.10 or newer and Lean 4.36.0. The programs use their respective standard libraries. The external table is pinned to the authors’ commit.
+
+```sh
+git clone https://github.com/UyNewNas/chen-imbalanced-semiprimes.git chan-source
+git -C chan-source checkout --detach 3ffa2d159c9974e2ca6d5f930c0f2c16baa0135e
+table=chan-source/verification/data/expanded-w2-midpoint-table248-v1.json
+python3 1-plus-1.7395/verify_goldbach_target.py
+python3 1-plus-1.738173/verify_goldbach_173.py --table "$table"
+python3 1-plus-1.73808/verify_goldbach_173808.py --table "$table"
+mkdir -p .lean-check
+lean -o .lean-check/Goldbach174695.olean Goldbach174695.lean
+lean 1-plus-1.7395/GoldbachPairedWeight.lean
+LEAN_PATH=.lean-check lean 1-plus-1.73808/Goldbach173808.lean
+```
+
+The last Python command prints the exact fraction above. The Lean checks cover the pointwise weight, grouping induction, medium-size inequalities, numerical margin and the representation from eventual bounds on the two counts. The paper supplies the analytic passage to those bounds using the cited results.
+
+The upstream numerical replay can also be run with Python 3.11 or newer. It checks the input manifest, the finite recurrence against the depth-248 table, and the product constant. Its output reports which calculations it replays. [Upstream verification package](https://github.com/UyNewNas/chen-imbalanced-semiprimes/tree/3ffa2d159c9974e2ca6d5f930c0f2c16baa0135e/verification)
+
+```sh
+python3 chan-source/verification/run_verification.py
+```
+
+## Earlier result at 1 + 1.738173
 
 **Xingjian Su and ChatGPT** · 26 November 2026
 
@@ -19,7 +65,7 @@ The threshold for $N$ is unevaluated. The stronger exponent $0.73$ remains open 
 
 [Read the paper (PDF)](1-plus-1.738173/Goldbach_1_plus_1_738173.pdf) · [LaTeX source](1-plus-1.738173/Goldbach_1_plus_1_738173.tex) · [Python verifier](1-plus-1.738173/verify_goldbach_173.py) · [Lean source](1-plus-1.738173/Goldbach173.lean)
 
-## Reproduce the 1 + 1.738173 checks
+### Reproduce the 1 + 1.738173 checks
 
 Run the following commands from the repository root using Python 3.10 or later and Lean 4.36.0. Both programs use their standard libraries.
 
