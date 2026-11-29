@@ -1,4 +1,12 @@
-# Factor-restricted Goldbach at 1 + 1.73808
+# Goldbach representations
+
+**Xingjian Su and ChatGPT · 29 November 2026**
+
+For every one of the 50,000,000 even integers immediately above $4\\cdot10^{18}$ through $4\\cdot10^{18}+10^8$, at least **13 distinct two-prime partitions** use a large prime from a single set of 512. Two exhaustive checkers agree on the minimum and all 2,949,506,366 counted partitions in aggregate. [Binary certificate, proof and checkers](binary-4e18-window)
+
+For every sufficiently large even integer, the factor-restricted calculation gives $N=p+rq$ with $r^{100000}\\le q^{73789}$, assuming the Li and Chan sieve estimates specified in the paper. It yields a normalized lower bound greater than $0.00107177$ at $b=0.738$ and greater than $0.00006385$ at $b=0.73789$. A semiprime remainder is allowed. [Research note and verification](1-plus-1.738)
+
+## Factor-restricted Goldbach at 1 + 1.73808
 
 **Xingjian Su and ChatGPT** · 26 November 2026
 

@@ -1,0 +1,162 @@
+\ifdefined\pdfminorversion\pdfminorversion=4\relax\fi
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=.85in,bottom=.73in,left=.88in,right=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{203039}\definecolor{teal}{HTML}{165B59}\definecolor{rulecol}{HTML}{A8C5C0}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Factor-restricted Goldbach at 1+1.73789},pdfauthor={Xingjian Su and ChatGPT}}
+\setlength{\headheight}{22pt}\addtolength{\topmargin}{-3pt}\setlength{\headsep}{14pt}\setlength{\footskip}{28pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{teal}GOLDBACH RESEARCH PROJECT}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}29 November 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}Xingjian Su and ChatGPT}
+\fancyfoot[R]{\footnotesize\sffamily\color{teal}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecol}\leaders\hrule height .5pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulecol}\leaders\hrule height .5pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\emergencystretch=2em\raggedbottom
+\newcommand{\head}[1]{{\raggedright\sffamily\bfseries\fontsize{23}{26}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\vspace{4pt}{\raggedright\sffamily\bfseries\large\color{teal}#1\par}\vspace{-2pt}}
+\newcommand{\smallhead}[1]{\vspace{3pt}{\raggedright\sffamily\bfseries\color{teal}#1\par}}
+\newcommand{\LL}{\liminf_{\substack{N\to\infty\\2\mid N}}}
+\newcommand{\UU}{\limsup_{\substack{N\to\infty\\2\mid N}}}
+\newcommand{\om}{\Omega}\newcommand{\ind}{\mathbf 1}
+
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Li}{\operatorname{li}}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\HH}{\mathcal H}
+\begin{document}\color{ink}
+\head{Factor-restricted Goldbach at \(1+1.73789\)}
+{\sffamily\color{teal}\large Thirteen triple-prime counts in a weighted Chen sieve}\par
+{\sffamily Xingjian Su and ChatGPT}
+
+\sub{A conditional theorem for each sufficiently large even integer}
+Let \(D_b(N)\) count primes \(p<N\) for which \(N=p+rq\), with \(q\) prime, \(r=1\) or prime, and \(r\le q^b\). Under the analytic sieve inputs specified below, every sufficiently large even \(N\) admits this representation at
+\[
+                    b=\frac{73789}{100000},\qquad r^{100000}\le q^{73789}.
+\]
+This also gives the requested exponent \(369/500=0.738\). The following lower bounds count distinct \(p\). The limits are through all even integers.
+\[
+ H_N=\frac{N}{\log^2 N}
+       \prod_{\ell>2}\left(1-\frac{1}{(\ell-1)^2}\right)
+       \prod_{\substack{\ell\mid N\\\ell>2}}\frac{\ell-1}{\ell-2}
+       \qquad(\ell\text{ prime}).
+\]
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Exponent \(b\) & Upper bound for \(K\log(1/b)\) & Proven floor for \(\liminf D_b(N)/H_N\)\\\midrule
+\(0.73800\) & \(2.0542930914\) & \(>0.00107177\)\\
+\(0.73789\) & \(2.0553010135\) & \(>0.00006385\)\\\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Analytic inputs}
+We use the sixteen signed endpoints for the weight \(W\) in the \(1+1.73808\) paper, and its upper bound for the unsifted mass of high-rank products. These use Li's individual sieve estimates and Chan's distribution, marked-sieve and finite defect estimates. We also assume Chan's positive-product Proposition~4.1 and its application (54) to the excluded semiprimes. The numerical supplement and the previous signed calculation are pinned in the references. These analytic estimates are hypotheses of this deduction. We use the moving-residue part of Lichtman's Theorem~1.7 for the new triple terms. No Riemann hypothesis enters the argument.
+
+\sub{What supplies the positive margin}
+The correction subtracts \(3/2\) for each qualifying triple of small prime factors of \(N-p\). Its normalized cost in the signed estimate is at most \(0.3654052649\). Its removal from the unwanted positive mass saves at least \(0.0588318682\) before multiplication by \(K=6.7617368\). Combining both estimates yields the table. Since \(H_N\to\infty\), either positive lower bound implies existence. The threshold is ineffective and the admissible summand \(rq\) can be composite. Binary Goldbach requires a prime complement for each even \(N>2\).
+
+\newpage
+\head{The signed and positive weights}
+Put \(a=100/1149,\ h=50/309,\ c=25/128,\ g=1/2-3a\). On squarefree \(n=N-p>1\) with least prime factor at least \(N^a\), let \(i,j,x,y,z,m,v\) count prime factors in the seven consecutive log-base-\(N\) bands with endpoints
+\[
+     a,\ h,\ c,\ .202,\ .215,\ g,\ .295,\ 1.
+\]
+Assign each internal endpoint to the band to its right. Set \(s=i+j,\ k=x+y+z\). We use the exact signed weight from [1],
+\[
+\begin{aligned}
+ W={}&18-11s-6(k+m)-k+3i(i-1)+5ij+ik-i\\
+ &+2j(j-1)-3x+3sx+x(x-1)-2y+2sy.
+\end{aligned}
+\]
+Off this support assign zero weight. With all sums over prime \(p<N\), the signed and unsifted-mass bounds of [1] give
+\[
+      R=\LL H_N^{-1}\sum_p W(N-p)\ge 91.65193309,\qquad
+      M(W_+\ind_{\Omega\ge3})\le M_0=8.08782823 .
+\]
+Here \(M\) is the leading coefficient in the \emph{unsifted} sum of the indicated weights over integers \(n<N\), in units of \(N/\log N\). The arithmetic for \(R\) uses individually rounded signed endpoints throughout.
+
+\sub{Which triples are charged}
+Use disjoint bands \(I_0,I_1,I_2,I_3\) with successive endpoints \(a,.100,.112,.123,.140\). Count unordered triples of distinct prime factors with band labels in
+\[
+ \mathcal B=\{000,001,002,003,011,012,013,022,023,111,112,113,122\}.
+\]
+If \(u_j\) factors are in \(I_j\), a pattern of multiplicities \(\nu_j\) contributes \(\prod_j\binom{u_j}{\nu_j}\). Sum these counts to obtain \(T(n)\) on the same support as \(W\). Set \(W'=W-3T/2\). For ranks one and two, \(T=0\) and \(W\le18\) by direct substitution. At rank at least three, \(W'-(W')_+\le0\). Let \(D_{1,2}\) count prime or semiprime complements and \(B_b\) count excluded semiprimes, with smaller prime factor exceeding the \(b\)th power of the larger. Thus
+\[
+  18D_{1,2}(N)\ \ge\ \sum_p\big[W(N-p)-\tfrac32T(N-p)
+                -(W'(N-p))_+\ind_{\Omega(N-p)\ge3}\big],\qquad
+   D_b=D_{1,2}-B_b .
+\]
+An upper bound for \((3/2)\sum_p T/H_N\) and a lower bound for the decrease in unsifted mass are derived on the following pages, with constants \(C_3\) and \(\Delta\), respectively. Chan's positive estimate gives a high-rank cost at most \(K(M_0-\Delta)\) and an exclusion cost at most \(K\log(1/b)\). Consequently
+\[
+       \LL\frac{D_b(N)}{H_N}
+          \ \ge\ \frac{R-C_3-K(M_0-\Delta)}{18}-K\log(1/b). \tag{1}
+\]
+
+\newpage
+\head{Distribution for the thirteen triple counts}
+Put \(G=.5975,\ \Theta=.5976,\ \xi=.00005\), so \(G+\xi<\Theta<153/256\). If the three marked exponent upper endpoints of a small cell are \(t_1\ge t_2\ge t_3\), write \(S^+=t_1+t_2+t_3\) and freeze the residual sieve level at \(L=3(G-S^+)/4\). Every band triple listed on page 2 satisfies
+\[
+     \sum_{i<j}t_i+3t_j<G\quad(1\le j\le3),\qquad
+     3a\le S^+\le.364,\qquad 2<L/a<3 .
+\]
+The checker tests the upper endpoints of each complete band triple. A decreasing sequence of slots passing these tests at budget \(G\) fits any three capacities with product \(N^G\). After earlier placements, their remaining product is at least \(N^{3t_j}\), so one capacity takes the entire next slot.
+
+For residual primes below \(N^a\), use the upper Rosser sieve of level \(N^L\) [3, \S6.1]. Every odd residual prefix passes its cube test at \(L\). At even residual rank let \(w\) be the sum before the preceding slot \(u\), and let the next slot be \(v\le u\). Then \(w+3u<L\) implies \(w+u+3v\le L+u\le4L/3\). Since \(S^++4L/3=G\), the complete sequence passes every packing test.
+
+Choose \(0<\delta\ll\xi\). Use a separate upper sieve of level \(N^\xi\) for primes below \(N^\delta\). Partition the larger primes into finitely many disjoint log-exponent bins of mesh at most \(\eta\), ending at every marked cutoff. Test residual cube conditions at bin upper endpoints. The first excluded prefixes have odd rank, so both upper polynomials are nonnegative and their product majorizes the required roughness indicator. Primes dividing \(N\) can be omitted, apart from \(p\mid N\) contributing \(o(H_N)\).
+
+\sub{Factorization of the complete coefficient}
+Given \(Q_1Q_2Q_3=N^\Theta\) with all \(Q_i\ge1\), reserve \(N^\xi\) from the largest capacity. The other slots fit in the remaining budget. Keep their assignment fixed on each bin pattern. Temporarily allow repetitions within each bin of multiplicity \(m\) and use the \(m\)-fold convolution of its prime indicators divided by \(m!\). If \(m_i\) of those slots enter component \(i\), divide the component convolution by \(m_i!\). Unique factorization bounds every component coefficient by one, including on repeated primes. The scalar \(\prod_i m_i!/m!\le1\) restores the original normalization. Disjoint bins and the small-prime sieve can share a component without increasing its bound.
+
+This proves triple well-factorability of each extended pattern at level \(N^\Theta\). Repeated primes \(\ell\ge N^\delta\) contribute \(O((N+N^\Theta)N^{-\delta+o(1)})\) to the discrepancy by summing \(N/d+1+N/\varphi(d)\) over \(\ell^2\mid d\le N^\Theta\). For fixed bin cutoffs there are finitely many patterns. Lichtman's moving-residue estimate [3, (1.7)] applies to each with \(x=N\), residue \(N\), and positive slack below \(153/256\).
+
+\newpage
+\head{The upper-sieve cost and the saved mass}
+For odd \(\ell\nmid N\), the local density is \(g_N(\ell)=1/(\ell-1)\). At the other primes it is zero. Set \(V_g(y)=\prod_{\ell<y}(1-g(\ell))\). In the upper Rosser density the excess above \(V_g(z)\) is the sum \(g(e)V_g(p_e)\) over disjoint first excluded prefixes \(e\), with smallest prime \(p_e\). This follows by summing all their continuations. Restricting to primes above \(N^\delta\) and multiplying by \(V_g(N^\delta)\) retains a subset of these positive terms. Their ratios to \(V_g(z)\) increase with the local densities, so omitted divisors of \(N\) preserve the upper bound. The small-prime upper sieve costs a factor \(F(\xi/\delta)+o(1)\to1\). For fixed \(\delta\), the binned and ordinary cutoffs differ only near finitely many hyperplanes. Their reciprocal-prime measure vanishes as \(\eta\downarrow0\). Take \(N\to\infty\), then \(\eta\downarrow0\), then \(\delta\downarrow0\).
+
+The upper linear-sieve function is \(F(L/a)=2e^\gamma a/L\) in this range. Mertens' product for \(V_{g_N}(N^a)\) contributes \(2e^{-\gamma}/a\) in the \(H_N\) normalization, uniformly in even \(N\). The omitted local correction from divisors of \(N\) above \(N^a\) is \(1+o(1)\). Prime partial summation for the three marks therefore gives kernel \(4/L\). With \(S\) their exponent sum and \(I_\beta\) the product of the three prescribed bands, the bound including the penalty \(3/2\) is
+\[
+ C_3=8\sum_{\beta\in\mathcal B}\frac1{\prod_j\nu_j!}
+          \int_{I_\beta}\frac{dt_1\,dt_2\,dt_3}{t_1t_2t_3(G-S)}
+       \ \le\ 0.3654052649 .
+\]
+The certificate expands \(1/(G-S)\) in \(S/G\) through degree 40, integrates monomials rationally, and bounds the tail by a geometric series at \(S^+/G\). It encloses all logarithms with the positive series for \(2\operatorname{arctanh}((x-1)/(x+1))\).
+
+\sub{A lower sum for the mass removed}
+Refine the bands of \(W\) at the four marked cutoffs. On a rank-\(d\) multiplicity pattern let \(V\) be \(\min(W_+,3T/2)\), the decrease in positive weight. Its mass contribution to \(\Delta\) is
+\[
+     \frac{V}{\prod_j m_j!}\int
+       \frac{dt_1\cdots dt_{d-1}}{t_1\cdots t_d},
+       \qquad t_d=1-\sum_{i<d}t_i,
+\]
+where \(m_j\) are the refined-band multiplicities. This prime-product mass formula follows by prime partial summation at the complete-product wall [1]. All ranks are at most 11. The checker enumerates all 4,449 affected patterns of positive simplex volume.
+
+With grid denominator \(131072\), each cell contributes at least its width divided by its right endpoint for \(dt/t\). For the last coordinate retain only cells lying wholly within the prescribed band, taking the smallest \(1/t_d\) on each cell. Exact integer convolution aggregates the cells. All roundings use lower endpoints. The resulting saving is \(\Delta\ge0.0588318682\). Repeated factors change the unsifted mass by \(O(N^{1-a})\) times a bounded multiplicity. Approximating each fixed bounded, positive band family from above by smooth outer cutoffs as in [2, Prop.~4.1] is legitimate since their boundary masses vanish.
+
+\newpage
+\head{Endpoint verification and sources}
+The mass for the excluded unordered semiprime range is
+\[
+       \int_{b/(1+b)}^{1/2}\frac{dt}{t(1-t)}=\log(1/b).
+\]
+Applying [2, (54)] and using the rational endpoints in (1) gives a common Chen-count coefficient \(>2.05536486\). At \(b=.738\) subtract at most \(2.0542930914\). At \(b=.73789\) subtract at most \(2.0553010135\). These computations establish the two floors on page 1. At \(b=.73\) the right side of (1) with the printed constants lies between \(-.07262636\) and \(-.07262635\). Reaching \(1+1.73\) by this bound requires a further gain exceeding \(0.07262635\) in the normalized count.
+
+\sub{Reproduction and formal scope}
+The Python verifier and C++17/GMP helper enumerate the positive patterns, compute lower simplex sums, enclose the thirteen integrals, and check both margins. The signed bound is read from the table of the pinned \(1+1.73808\) calculation [1]. Its separate verifier reconstructs the lower sum for its two-mark term from Chan's pinned defect table. Lean 4.36.0 checks the thirteen support tests, the rational evaluations of the logarithmic series upper endpoints, and the implication from eventual inequalities on the actual integer counts to the desired factorization. The document supplies the sieve argument. The external distribution estimates and their numerical defect inputs remain analytic hypotheses.
+
+\sub{References}
+[1] X. Su and ChatGPT, \emph{Factor-restricted Goldbach at \(1+1.73808\)}, 26 November 2026, pp.~2--5. Includes the precise signed weight, its sixteen directed endpoints, the grouping of marked residual coefficients, and sources for the high-rank mass. \href{https://github.com/bill137sxj/goldbach-1-plus-1.74695/tree/419756449a6e8457e5279d1c39cd943161909d1e/1-plus-1.73808}{Pinned paper and verifier}.
+
+[2] S. Chan, \emph{Theorem (1+1.75) on the Goldbach Conjecture}, preprint, 2026. Proposition~3.2 and Appendices C--E, Lemma~6.1 and Appendices G and I, and Proposition~4.1 and (54) are the external inputs in [1] and the positive-product estimate above. \href{https://aixiv.science/pdf/aixiv.261111.000001v1.0.pdf}{Manuscript}. \href{https://github.com/UyNewNas/chen-imbalanced-semiprimes/tree/3ffa2d159c9974e2ca6d5f930c0f2c16baa0135e/verification}{Pinned numerical supplement}.
+
+[3] J. D. Lichtman, \emph{Primes in arithmetic progressions to large moduli, and Goldbach beyond the square-root barrier}, Theorem~1.7, (1.7), and \S6.1. \href{https://arxiv.org/abs/2309.08522}{arXiv:2309.08522}. For the ordinary upper linear sieve see also Lichtman, \emph{A modification of the linear sieve, and the count of twin primes}, Algebra \& Number Theory 19 (2025), \S4.
+
+[4] R. Li, \emph{On Chen's theorem, Goldbach's conjecture and almost prime twins II}, Math. Reports 28(78) (2026), 39--61, \S4. \href{https://imar.ro/journals/Mathematical_Reports/Pdfs/2026/1_2/3.pdf}{Journal article}.
+\end{document}
